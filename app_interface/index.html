@@ -615,7 +615,7 @@ html.mc-lock { overflow: hidden; }
       </div>
     </div>
   </header>
-
+<script src="app.js" defer></script>
   <!-- ============ Форма с данными которые надо ввести============ -->
   <form id="sim-form" class="panel" novalidate>
     <div class="columns">
@@ -708,7 +708,6 @@ html.mc-lock { overflow: hidden; }
       <section class="column rules" aria-labelledby="rules-title">
         <h2 id="rules-title">Trading rules</h2>
 
-        <!-- Декоративная шкала уровней -->
         <ul class="levels" aria-hidden="true">
           <li class="lv-max-loss"><i></i><b>−10%</b><span>Max loss</span></li>
           <li class="lv-daily-loss"><i></i><b>−5%</b><span>Daily loss</span></li>
@@ -862,7 +861,6 @@ html.mc-lock { overflow: hidden; }
   <!-- ============ Результаты============ -->
   <section id="simulation" class="block" aria-labelledby="simulation-title">
     <h2 id="simulation-title">Simulation</h2>
-    <!-- легенда графика с монте карло-->
     <div class="empty-state" id="simulation-output" aria-live="polite">
       <strong>No runs yet</strong>
     </div>

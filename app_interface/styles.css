@@ -213,12 +213,11 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .form-footer {
   margin-top: 32px; padding-top: 24px;
   border-top: 1px solid var(--border);
-  /* Колонкой: пояснение сверху, кнопка под ним. align-items: center ставит оба по центру. */
   display: flex; flex-direction: column; align-items: center; gap: 16px;
   text-align: center;
 }
 
-/* ---- Блоки результатов и пустое состояние ---- */
+
 .block { display: flex; flex-direction: column; gap: 8px; }
 .block h2 { font-size: 20px; }
 .empty-state {
@@ -238,8 +237,25 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .page { padding: 24px 16px 48px; gap: 32px; }
   .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   h1 { font-size: 26px; }
-  .how-popup { left: 0; right: auto; }   /* на телефоне кнопка слева, окно открываем вправо */
+  .how-popup { left: 0; right: auto; }  
   .panel { padding: 20px 16px; }
   .form-footer { flex-direction: column; align-items: stretch; }
   .button.primary { width: 100%; }
 }
+
+
+/* ===== Результаты симуляции (app.js) ===== */
+.sim-chart canvas { display: block; width: 100%; }
+.sim-legend { margin: 8px 0 0; font-size: 13px; color: #a3afc0; }
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.result {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 14px; border: 1px solid #1a2433; border-radius: 8px;
+}
+.result span { font-size: 13px; color: #a3afc0; }
+.result strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.result small { display: block; font-size: 12px; font-weight: 400; color: #7d8ba1; }
