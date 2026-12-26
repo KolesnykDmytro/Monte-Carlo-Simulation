@@ -8,6 +8,9 @@
   const resOut = document.getElementById('results-output');
   const expectancyEl = document.getElementById('expectancy-value');
 
+  // Live Server (порты 55xx) отдаёт только статику, поэтому API берём у uvicorn на порту 8000
+  const API_BASE = /^55\d\d$/.test(location.port) ? 'http://127.0.0.1:8000' : '';
+
   const COLORS = { pass: '#009e73', fail_daily: '#d55e00', fail_max: '#d55e00', timeout: '#5b6b82' };
 
   const DAILY_BASE = { start_of_day_balance: 'start_of_day', initial_balance: 'initial' };
@@ -155,14 +158,14 @@
     const oldText = label.textContent;
     label.textContent = ' Running…';
     try {
-      const resp = await fetch('/api/simulate', {
+      const resp = await fetch(API_BASE + '/api/simulate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(req),
       });
       const data = await resp.json().catch(() => null);
       if (data === null) {
-        showError(`Server did not return JSON (HTTP ${resp.status}). Open the app via uvicorn: http://127.0.0.1:8000, not Live Server.`);
+        showError(`Server did not return JSON (HTTP ${resp.status}). Open the app at http://127.0.0.1:8000 or via Live Server on port 5500.`);
         return;
       }
       if (!resp.ok) {
@@ -174,7 +177,7 @@
       drawPaths(data, req);
       showResults(data);
     } catch (err) {
-      showError('No connection to the server. Is uvicorn running?');
+      showError('No connection to the server. Start it in a terminal: uvicorn app:app --reload');
     } finally {
       runButton.disabled = false;
       label.textContent = oldText;

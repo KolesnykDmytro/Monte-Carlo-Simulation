@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -16,6 +17,14 @@ MAX_RUNS = 100_000          # защита от случайного запус�
 
 app = FastAPI(title="Monte Carlo equity simulator")
 
+# страница может быть открыта через Live Server (другой порт) — разрешаем только локальные адреса
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
+
 
 class SimulationRequest(BaseModel):
     """Поля формы как в интерфейсе: проценты — в процентах (10 = 10%), перевод в доли — ниже."""
@@ -24,7 +33,7 @@ class SimulationRequest(BaseModel):
     win_rate_pct: float
     avg_win_r: float
     avg_loss_r: float
-    trades_per_day: int
+    trades_per_day: float
     n_trades_sample: Optional[int] = None
     avg_trade_duration_min: Optional[float] = None
     # Trading rules
